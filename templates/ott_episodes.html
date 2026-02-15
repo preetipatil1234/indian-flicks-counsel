@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Episodes</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0f171e;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .episode-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 800px;
+        }
+
+        .episode-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px;
+            background: #1a2432;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .episode-card:hover {
+            background: #223044;
+        }
+
+        .ep-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4fc3f7;
+            width: 60px;
+        }
+
+        .ep-title {
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Episodes</h1>
+
+<div class="episode-list">
+    {% for e in episodes %}
+        <div class="episode-card">
+            <div class="ep-number">
+                E{{ e['episode_number'] }}
+            </div>
+            <div class="ep-title">
+                {{ e['title'] }}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

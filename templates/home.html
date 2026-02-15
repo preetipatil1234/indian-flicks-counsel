@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Indian Flicks - Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  .dropdown-menu { position: absolute !important; z-index: 999999 !important; }
+
+/* ------------------------------------ */
+/* General Styling */
+body {
+  background: radial-gradient(circle at top left, #0f172a, #1e293b);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------------ */
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #0f172a, #1e293b);
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 15px rgba(255, 59, 59, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left { display:flex; align-items:center; gap:15px; }
+.nav-right { display:flex; align-items:center; gap:15px; }
+
+/* Search */
+/* ===== BIG SEARCH BOX ===== */
+.search-input {
+  min-width: 380px;       /* ⬅ BIG */
+  padding: 14px 26px;     /* ⬅ TALL */
+  border-radius: 40px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 500;
+  box-shadow: 0 0 18px rgba(255,255,255,0.2);
+  transition: 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: #cbd5f5;
+  font-weight: 500;
+}
+
+.search-input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 25px rgba(255,59,59,0.8);
+}
+
+.mic-btn { border-radius: 50%; }
+.btn-warning { background-color: #ff3b3b !important; border: none; font-weight: bold; }
+
+/* Sidebar */
+#sidebar {
+  height: 100%; width: 0; position: fixed; left:0; top:0;
+  background: rgba(10,10,10,0.95);
+  overflow-x: hidden; transition: 0.3s; padding-top:60px;
+}
+#sidebar a { padding:12px 25px; display:block; text-decoration:none; color:#fff; }
+/* ------ SMALL BANNER SIZE ------ */
+.carousel-item {
+  height: 350px !important;   /* change height here */
+}
+
+.carousel-item img {
+  object-fit: cover;
+  height: 100%;
+  border-radius: 15px;  /* optional, looks modern */
+}
+
+/* Posters Section */
+.section { margin: 40px 20px; }
+.row-posters { display:flex; gap:15px; overflow-x:auto; padding-bottom:10px; }
+.poster { min-width:190px; height:270px; border-radius:10px; overflow:hidden; }
+.poster img { width:100%; height:100%; object-fit:cover; }
+
+/* other styles kept minimal to match your theme */
+.profile-pic {
+  width:45px;height:45px;border-radius:50%;background:#ff3b3b;display:flex;align-items:center;justify-content:center;
+}
+.cinebot-button { /* placeholder if needed */ }
+footer { background: linear-gradient(90deg,#111,#ff3b3b); padding:12px; text-align:center; margin-top:40px;}
+.quick-box {
+  background: rgba(255,255,255,0.1);
+  padding: 18px;
+  text-align: center;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: 0.3s;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.quick-box:hover {
+  background: #ff3b3b;
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255,59,59,0.7);
+}
+
+/* 🔥 OTT SPECIAL BUTTON */
+.ott-box {
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  border: none;
+  color: white;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(225,0,255,0.6);
+  animation: ottGlow 2.5s infinite alternate;
+}
+
+@keyframes ottGlow {
+  from {
+    box-shadow: 0 0 10px rgba(225,0,255,0.4);
+    transform: translateY(0);
+  }
+  to {
+    box-shadow: 0 0 25px rgba(225,0,255,0.9);
+    transform: translateY(-4px);
+  }
+}
+
+.ott-box:hover {
+  background: linear-gradient(135deg, #ff0080, #7928ca);
+  transform: scale(1.12);
+}
+
+/* Premium badge inside OTT */
+.ott-lock {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  font-size: 11px;
+  border-radius: 20px;
+  background: gold;
+  color: #000;
+  font-weight: 700;
+}
+
+
+
+.menu-icon {
+  font-size: 25px;
+  cursor: pointer;
+  color: #fff;
+  margin-right: 5px;
+}
+.menu-icon:hover { color: #ff3b3b; }
+.ott-card {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.ott-card h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.ott-card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.ott-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    background: white;
+    color: #dd2476;
+    font-weight: bold;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.ott-btn:hover {
+    background: #ffe0ec;
+}
+/* AUTO SCROLL ROMANTIC ROW */
+.auto-carousel {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.auto-track {
+  display: flex;
+  width: max-content;
+  animation: autoScroll 25s linear infinite;
+}
+
+@keyframes autoScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pause on hover (OTT effect) */
+.auto-carousel:hover .auto-track {
+  animation-play-state: paused;
+}
+.auto-track {
+  animation-duration: 18s; /* Romantic = slow */
+}
+
+/* Action section */
+.action-track {
+  animation-duration: 10s; /* fast */
+}
+/* ===== LOGO IN NAVBAR ===== */
+.brand-logo {
+  height: 60px;
+  width: auto;
+  margin-right: 10px;
+  animation: logoCine 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(255,153,0,0.9));
+}
+
+@keyframes logoCine {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.brand-logo:hover {
+  transform: scale(1.08);
+}
+
+/* Brand text next to logo */
+.brand-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== MOOD SECTION ===== */
+.mood-section {
+  margin-top: 60px;
+}
+
+.mood-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* GRID */
+.mood-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* CARD BASE */
+.mood-card {
+  width: 150px;
+  height: 150px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+  font-size: 3.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-weight: 700;
+  transition: 0.35s ease;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.mood-card span {
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* HOVER EFFECT */
+.mood-card:hover {
+  transform: translateY(-12px) scale(1.08);
+  box-shadow: 0 0 35px rgba(255,255,255,0.6);
+}
+
+/* INDIVIDUAL MOOD COLORS */
+.emotional {
+  background: linear-gradient(135deg, #1d2671, #c33764);
+}
+.funny {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #000;
+}
+.energetic {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+.romantic {
+  background: linear-gradient(135deg, #ff0844, #ffb199);
+}
+.scary {
+  background: linear-gradient(135deg, #232526, #414345);
+}
+
+/* CLICK GLOW */
+.mood-card:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 50px rgba(255,255,255,0.8);
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 768px) {
+  .mood-card {
+    width: 120px;
+    height: 120px;
+    font-size: 2.5rem;
+  }
+}
+#chatbot-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: linear-gradient(135deg, #ff3b3b, #ff7b7b);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,59,59,0.7);
+  z-index: 9999;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 15px rgba(255,59,59,0.5); }
+  100% { box-shadow: 0 0 35px rgba(255,59,59,1); }
+}
+
+#chatbot-box {
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 320px;
+  background: #0f172a;
+  border-radius: 18px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  z-index: 9999;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #ff3b3b, #ff7b7b);
+  padding: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 18px 18px 0 0;
+}
+
+.chat-body {
+  padding: 12px;
+  height: 260px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.chat-footer {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 20px;
+  border: none;
+}
+
+.chat-footer button {
+  background: #ff3b3b;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 38px;
+}
+.bot-msg {
+  background: rgba(255,255,255,0.1);
+  padding: 8px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.user-msg {
+  background: #ff3b3b;
+  padding: 8px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  text-align: right;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeSidebar()">&times;</a>
+  <a href="{{ url_for('homepage') }}">Home</a>
+  <a href="{{ url_for('profile') }}">My Profile</a>
+  <a href="#">Movies</a>
+  <a href="#">Settings</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div id="main">
+
+  {% if session.get('admin') %}
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-warning me-3">ADMIN</a>
+  {% endif %}
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+  <span class="menu-icon" onclick="openSidebar()">&#9776;</span>
+
+  <!-- 🔥 LOGO + BRAND -->
+  <a href="{{ url_for('homepage') }}" class="d-flex align-items-center text-decoration-none">
+    <img src="{{ url_for('static', filename='images/indian_flicks_logo.png') }}"
+         alt="Indian Flicks Logo"
+         class="brand-logo">
+    <span class="brand-text">Indian Flicks Counsel</span>
+  </a>
+
+  <!-- 💬 FRIENDS CHAT -->
+
+</div>
+
+    <div class="nav-right">
+      <!-- SEARCH FORM placed near profile -->
+      <form id="searchForm" method="POST" action="{{ url_for('search_language') }}" class="search-box">
+        <input type="text" name="language" placeholder="Search language..." required class="search-input">
+        <button type="submit" class="btn btn-warning">Search</button>
+        <button type="button" id="mic-btn" class="btn btn-danger mic-btn">🎤</button>
+      </form>
+
+      <!-- PROFILE + DROPDOWN -->
+      <div class="user-info dropdown d-flex align-items-center ms-2">
+        <div class="profile-pic me-2" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        {% if session.get('subscription') == 'Premium' %}
+          <span class="premium-badge" style="color: gold; font-weight: bold;">🌟 PREMIUM</span>
+        {% endif %}
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+          <li class="dropdown-item text-center fw-bold text-dark">Hi, {{ user }}</li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-primary fw-semibold" href="{{ url_for('profile') }}">My Profile</a></li>
+          <li><a class="dropdown-item text-warning fw-semibold" href="{{ url_for('prime') }}">🌟 Get Premium</a></li>
+          <li><a class="dropdown-item text-danger fw-semibold" href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Carousel & right quick buttons (unchanged content) -->
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <!-- LEFT SIDE: Hero Carousel -->
+      <div class="col-md-8">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="{{ url_for('static', filename='banner1.jpg') }}" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+              <img src="{{ url_for('static', filename='banner2.jpg') }}" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+              <img src="{{ url_for('static', filename='banner3.jpg') }}" class="d-block w-100">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+
+  <!-- RIGHT SIDE QUICK BUTTONS -->
+<div class="col-md-4 d-flex flex-column justify-content-center">
+  <div class="row g-3">
+
+    <div class="col-6">
+      <div class="quick-box"
+           onclick="window.location.href='{{ url_for('search_history') }}'">
+        🔍 Search History
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="quick-box"
+           onclick="window.location.href='{{ url_for('watch_history') }}'">
+        🎥 Watch History
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="quick-box"
+           onclick="document.getElementById('mood-section').scrollIntoView({ behavior: 'smooth' });">
+        😊 Mood Picker
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="quick-box ott-box"
+        onclick="
+          {% if session.get('subscription') == 'Premium' %}
+            window.location.href='{{ url_for('ott_home') }}'
+          {% else %}
+            window.location.href='{{ url_for('prime') }}'
+          {% endif %}
+        ">
+        🎬 OTT SERIES
+        {% if session.get('subscription') != 'Premium' %}
+          <div class="ott-lock">🔒 PREMIUM</div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      </a>
+    </div>
+
+  </div>
+</div>
+
+    </div>
+ 
+    <!-- Movie Sections -->
+   <div class="section">
+  <h3>💖 Romantic Hits</h3>
+
+  <div class="auto-carousel">
+  <div class="auto-track">
+    {% for i in range(2) %}
+      <div class="poster">
+        <img src="{{ url_for('static', filename='uploads/romantic1.jpg') }}">
+      </div>
+      <div class="poster">
+        <img src="{{ url_for('static', filename='uploads/romantic2.jpg') }}">
+      </div>
+      <div class="poster">
+        <img src="{{ url_for('static', filename='uploads/romantic3.jpg') }}">
+      </div>
+      <div class="poster">
+        <img src="{{ url_for('static', filename='uploads/romantic4.jpg') }}">
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+</div>
+
+
+    <div class="mood-section text-center mt-5" id="mood-section">
+  <h2 class="mood-title">🎭 What's Your Mood Today?</h2>
+
+  <form action="{{ url_for('mood_results') }}" method="POST" class="mood-grid">
+
+    <button name="mood" value="emotional" class="mood-card emotional">
+      😭
+      <span>Emotional</span>
+    </button>
+
+    <button name="mood" value="funny" class="mood-card funny">
+      😂
+      <span>Funny</span>
+    </button>
+
+    <button name="mood" value="energetic" class="mood-card energetic">
+      💥
+      <span>Energetic</span>
+    </button>
+
+    <button name="mood" value="romantic" class="mood-card romantic">
+      ❤️
+      <span>Romantic</span>
+    </button>
+
+    <button name="mood" value="scary" class="mood-card scary">
+      😱
+      <span>Scary</span>
+    </button>
+
+  </form>
+</div>
+
+    </div>
+
+    <div class="section">
+      <h3>Action Movies</h3>
+      <div class="row-posters">
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action1.jpg') }}" alt="Action 1"><div class="poster-title">Master</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action2.jpg') }}" alt="Action 2"><div class="poster-title">Manikya</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action3.jpg') }}" alt="Action 3"><div class="poster-title">Kantara</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action4.jpg') }}" alt="Action 4"><div class="poster-title">Pathan</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action5.jpg') }}" alt="Action 5"><div class="poster-title">Bahubali 2</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action6.jpg') }}" alt="Action 6"><div class="poster-title">RRR</div></div>
+         <div class="poster"><img src="{{ url_for('static', filename='uploads/action2.jpg') }}" alt="Action 2"><div class="poster-title">Manikya</div></div>
+        <div class="poster"><img src="{{ url_for('static', filename='uploads/action3.jpg') }}" alt="Action 3"><div class="poster-title">Kantara</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Horror</h3>
+      <div class="row-posters">
+        {% for i in range(1, 12) %}
+          <div class="poster">
+            <img src="{{ url_for('static', filename='uploads/horro' ~ i ~ '.jpg') }}" alt="Horror {{ i }}">
+            <div class="poster-title">Hera Pheri</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div> <!-- container -->
+
+  <footer>© 2025 Indian Flicks | Inspired by modern OTT UI</footer>
+</div> <!-- main -->
+
+<!-- JS -->
+<script>
+function openSidebar() { document.getElementById("sidebar").style.width = "250px"; document.getElementById("main").style.marginLeft = "250px"; }
+function closeSidebar() { document.getElementById("sidebar").style.width = "0"; document.getElementById("main").style.marginLeft = "0"; }
+
+/* voice recognition: safe fallback if not available */
+function startRecognition() {
+  const inputField = document.querySelector("input[name='language']");
+  // feature detect
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("Speech recognition not supported in this browser.");
+    return;
+  }
+  const rec = new SpeechRecognition();
+  rec.lang = "en-IN";
+  rec.continuous = false;
+  rec.onresult = (e) => {
+    inputField.value = e.results[0][0].transcript;
+    document.getElementById("searchForm").submit();
+  };
+  rec.onerror = () => { alert("Could not capture voice. Try again."); };
+  rec.start();
+}
+
+document.getElementById("mic-btn").addEventListener("click", startRecognition);
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- 🤖 CHATBOT BUTTON -->
+<div id="chatbot-icon" onclick="openChatbot()">🤖</div>
+<!-- 🤖 CHATBOT BOX -->
+<div id="chatbot-box">
+  <div class="chat-header">
+    🎬 CineBot
+    <span onclick="closeChatbot()">✖</span>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="bot-msg">Hi 👋 I’m CineBot. Ask me anything!</div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Ask about movies..." onkeypress="handleEnter(event)">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+<script>
+function openChatbot() {
+  document.getElementById("chatbot-box").style.display = "flex";
+}
+
+function closeChatbot() {
+  document.getElementById("chatbot-box").style.display = "none";
+}
+
+function handleEnter(e) {
+  if (e.key === "Enter") sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const body = document.getElementById("chatBody");
+  body.innerHTML += `<div class="user-msg">${msg}</div>`;
+  input.value = "";
+
+  fetch("/chatbot", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({message: msg})
+  })
+  .then(res => res.json())
+  .then(data => {
+    body.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+    body.scrollTop = body.scrollHeight;
+  });
+}
+</script>
+
+</body>
+</html>

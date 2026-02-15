@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:#020617;
+  color:#fff;
+}
+.sidebar{
+  position:fixed;
+  left:0;top:0;
+  width:240px;height:100vh;
+  background:#020617;
+  padding:20px;
+  box-shadow:0 0 25px rgba(56,189,248,.4);
+}
+.sidebar h2{
+  text-align:center;
+  color:#38bdf8;
+}
+.sidebar a{
+  display:block;
+  padding:12px;
+  margin:10px 0;
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+}
+.sidebar a:hover{
+  background:#38bdf8;
+}
+.main{
+  margin-left:260px;
+  padding:30px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+.card{
+  background:#020617;
+  padding:20px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow:0 0 15px rgba(56,189,248,.3);
+}
+.card h3{color:#38bdf8;}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>🎬 Admin</h2>
+  <a href="{{ url_for('admin_dashboard') }}"><i class="fa fa-gauge"></i> Dashboard</a>
+  <a href="{{ url_for('add_movie') }}"><i class="fa fa-film"></i> Add Movie</a>
+  <a href="{{ url_for('admin_movies') }}"><i class="fa fa-film"></i> Manage Movies</a>
+  <a href="{{ url_for('admin_users') }}" class="btn btn-outline-danger">
+👥 User Manager
+</a>
+
+  <a href="{{ url_for('logout') }}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<div class="main">
+  <h1>Admin Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Movies</h3>
+      <h2>{{ total_movies }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Emotional</h3>
+      <h2>{{ mood_counts.emotional or 0 }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Funny</h3>
+      <h2>{{ mood_counts.funny or 0 }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Energetic</h3>
+      <h2>{{ mood_counts.energetic or 0 }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Romantic</h3>
+      <h2>{{ mood_counts.romantic or 0 }}</h2>
+    </div>
+
+    <div class="card">
+      <h3>Scary</h3>
+      <h2>{{ mood_counts.scary or 0 }}</h2>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

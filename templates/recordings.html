@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Recordings</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Poppins, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .box {
+            padding: 25px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #ff3b3b;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎥 My Recordings</h1>
+
+<div class="box">
+    <p>No recordings found.</p>
+</div>
+
+<a href="{{ url_for('homepage') }}" style="color:#ff3b3b;">← Back to Home</a>
+
+</body>
+</html>

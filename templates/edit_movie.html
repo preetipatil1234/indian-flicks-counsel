@@ -1,0 +1,16 @@
+{% include 'admin_sidebar.html' %}
+
+<div class="main">
+  <h2 class="mb-4">✏ Edit Movie</h2>
+
+  <form method="post" class="col-md-6 bg-dark p-4 rounded shadow">
+    <input class="form-control mb-3" name="movie" value="{{ movie.movie }}" placeholder="Movie Name" required>
+    <input class="form-control mb-3" name="name" value="{{ movie.name }}" placeholder="Actor Name" required>
+    <input class="form-control mb-3" name="language" value="{{ movie.language }}" placeholder="Language">
+    <input class="form-control mb-3" name="role_type" value="{{ movie.role_type }}" placeholder="Role Type">
+    <input class="form-control mb-3" name="year" value="{{ movie.year }}" placeholder="Year">
+    <input class="form-control mb-3" name="mood" value="{{ movie.mood }}" placeholder="Mood">
+
+    <button class="btn btn-success w-100">Update Movie</button>
+  </form>
+</div>

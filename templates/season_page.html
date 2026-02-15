@@ -1,0 +1,11 @@
+<h2>{{ series }} - Season {{ season }}</h2>
+
+<ul>
+  {% for e in episodes %}
+    <li>
+      <a href="/play/{{ series }}/{{ season }}/{{ e.ep }}">
+        ▶ {{ e.title }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

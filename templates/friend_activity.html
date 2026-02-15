@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Friend Activity</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Poppins;
+            padding: 20px;
+        }
+        .box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #00a2ff;
+            margin-bottom: 15px;
+        }
+        h2 { color: #00a2ff; }
+    </style>
+</head>
+<body>
+
+<h2>👥 Friend Activity</h2>
+
+{% if activity %}
+    {% for a in activity %}
+        <div class="box">
+            <strong>{{ a.activity }}</strong><br>
+            <small>{{ a.timestamp }}</small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No activity yet.</p>
+{% endif %}
+<form action="{{ url_for('clear_search_history') }}" method="post">
+  <button style="background:red;color:white;padding:10px;border:none;border-radius:8px;">Clear History</button>
+</form>
+
+</body>
+</html>

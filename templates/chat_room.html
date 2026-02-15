@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chat — {{ friend.username }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --me:#dcf8c6; --you:#fff; --accent:#1f6feb; }
+    body { font-family: Poppins, sans-serif; background:#eef6ff; height:100vh; margin:0; display:flex; align-items:center; justify-content:center; }
+    .chat-wrap { width:940px; height:80vh; display:flex; box-shadow:0 10px 30px rgba(15,23,42,0.08); border-radius:12px; overflow:hidden; }
+    .left { width:320px; background:#fff; padding:16px; box-sizing:border-box; }
+    .right { flex:1; display:flex; flex-direction:column; background:linear-gradient(180deg,#f8fbff,#eef6ff); }
+    .head { padding:12px 18px; background:#fff; display:flex; align-items:center; gap:12px; border-bottom:1px solid #eef2ff; }
+    .avatar { width:46px;height:46px;border-radius:50%;background:#c7e0ff;display:flex;align-items:center;justify-content:center;font-weight:700; }
+    .messages { flex:1; padding:20px; overflow:auto; display:flex; flex-direction:column; gap:10px; }
+    .msg { max-width:70%; padding:10px 14px; border-radius:14px; box-shadow:0 2px 8px rgba(15,23,42,0.05); }
+    .me { align-self:flex-end; background:var(--me); border-bottom-right-radius:4px; }
+    .you { align-self:flex-start; background:var(--you); }
+    .meta { font-size:0.75rem; color:#6b7280; margin-top:6px; }
+    .input-area { padding:14px; display:flex; gap:10px; background:#fff; border-top:1px solid #eef2ff; }
+    .input-area input { flex:1; padding:12px 14px; border-radius:28px; border:1px solid #e6eefb; }
+    .send-btn { background:var(--accent); color:white; border-radius:28px; padding:10px 16px; border:none; }
+    .typing { font-style:italic; color:#6b7280; font-size:0.9rem; padding-left:6px; }
+    .seen { font-size:0.7rem; color:#6b7280; margin-left:8px; }
+  </style>
+</head>
+<body>
+  <div class="chat-wrap">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="font-weight:700">Chats</div>
+        <a href="/chat" class="btn btn-sm btn-outline-primary ms-auto">All</a>
+      </div>
+      <!-- small friend summary -->
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:#f8fbff">
+        <div class="avatar">{{ friend.fullname[:1] or friend.username[:1] }}</div>
+        <div>
+          <div style="font-weight:700">{{ friend.fullname or friend.username }}</div>
+          <div style="font-size:0.85rem;color:#6b7280">@{{ friend.username }}</div>
+        </div>
+      </div>
+      <hr>
+      <div style="font-size:0.9rem;color:#6b7280">Other friends</div>
+      <div id="friendsMini" style="margin-top:12px"></div>
+    </div>
+
+    <div class="right">
+      <div class="head">
+        <div class="avatar">{{ friend.fullname[:1] or friend.username[:1] }}</div>
+        <div style="flex:1">
+          <div style="font-weight:700">{{ friend.fullname or friend.username }}</div>
+          <div id="onlineStatus" style="font-size:0.85rem;color:#6b7280">Online</div>
+        </div>
+        <div><a href="/profile" class="btn btn-sm btn-outline-secondary">Profile</a></div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div style="padding:8px 20px 0 20px;">
+        <div id="typingIndicator" class="typing" style="display:none;">{{ friend.fullname or friend.username }} is typing...</div>
+      </div>
+
+      <div class="input-area">
+        <input id="messageInput" placeholder="Type a message..." autocomplete="off">
+        <button id="sendBtn" class="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const currentUser = "{{ user }}";
+const friend = "{{ friend.username }}";
+let polling = null;
+
+// helper to format ISO time
+function fmt(t) {
+  try {
+    const d = new Date(t);
+    return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  } catch(e) { return ''; }
+}
+
+async function fetchFriendsMini(){
+  const r = await fetch('/friends');
+  const arr = await r.json();
+  const box = document.getElementById('friendsMini');
+  box.innerHTML = '';
+  arr.forEach(f=>{
+    const el = document.createElement('div');
+    el.style.padding='8px';
+    el.style.borderRadius='8px';
+    el.style.cursor='pointer';
+    el.style.display='flex';
+    el.style.alignItems='center';
+    el.style.gap='10px';
+    el.onclick = ()=> { location.href = '/chat/' + f.username; };
+    el.innerHTML = `<div style="width:36px;height:36px;border-radius:50%;background:#e6f0ff;display:flex;align-items:center;justify-content:center;font-weight:700">${(f.fullname||f.username).slice(0,1).toUpperCase()}</div>
+                    <div><div style="font-weight:600">${f.fullname||f.username}</div><div style="font-size:0.8rem;color:#8b9bb0">@${f.username}</div></div>`;
+    box.appendChild(el);
+  });
+}
+
+async function loadMessages() {
+  try {
+    const res = await fetch(`/fetch_messages?friend=${encodeURIComponent(friend)}`);
+    const data = await res.json();
+    if(!data.ok) return;
+    const container = document.getElementById('messages');
+    const oldScroll = container.scrollTop + container.clientHeight;
+    const wasAtBottom = oldScroll + 20 >= container.scrollHeight;
+
+    container.innerHTML = '';
+    data.messages.forEach(m=>{
+      const div = document.createElement('div');
+      div.className = 'msg ' + (m.from_user === currentUser ? 'me' : 'you');
+      div.innerHTML = `<div>${m.message}</div><div class="meta">${fmt(m.timestamp)}${m.from_user===currentUser ? (m.seen==='true' ? '<span class="seen"> • Seen</span>' : '<span class="seen"> • Sent</span>') : ''}</div>`;
+      container.appendChild(div);
+    });
+
+    if(wasAtBottom) container.scrollTop = container.scrollHeight;
+  } catch(e) { console.error(e); }
+}
+
+async function markSeen(){
+  await fetch('/mark_seen', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({friend})});
+}
+
+async function sendMessage(text){
+  if(!text) return;
+  const payload = { to_user: friend, message: text };
+  await fetch('/send_message', { method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+  document.getElementById('messageInput').value = '';
+  // immediate UI refresh
+  await loadMessages();
+  await markSeen();
+}
+
+document.getElementById('sendBtn').addEventListener('click', async ()=>{
+  const v = document.getElementById('messageInput').value.trim();
+  if(!v) return;
+  sendMessage(v);
+});
+
+document.getElementById('messageInput').addEventListener('keydown', async (e)=>{
+  // send on Enter
+  if(e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    const v = e.target.value.trim();
+    if(v) sendMessage(v);
+  } else {
+    // send typing start
+    fetch('/typing', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({friend, typing:true})});
+    // debounce: set timeout to send stop
+    if(window._typingTimeout) clearTimeout(window._typingTimeout);
+    window._typingTimeout = setTimeout(()=> {
+      fetch('/typing', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({friend, typing:false})});
+    }, 1200);
+  }
+});
+
+// typing poll
+async function pollTyping(){
+  const res = await fetch(`/typing_status?friend=${encodeURIComponent(friend)}`);
+  const data = await res.json();
+  document.getElementById('typingIndicator').style.display = data.typing ? 'block' : 'none';
+}
+
+async function startPolling(){
+  await loadMessages();
+  await markSeen();
+  await fetchFriendsMini();
+  polling = setInterval(async ()=>{
+    await loadMessages();
+    await pollTyping();
+  }, 1500);
+}
+
+window.addEventListener('beforeunload', ()=>{
+  // clear typing state
+  navigator.sendBeacon('/typing', JSON.stringify({friend, typing:false}));
+});
+
+startPolling();
+</script>
+</body>
+</html>

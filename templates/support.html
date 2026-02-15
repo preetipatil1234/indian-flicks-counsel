@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Support | Indian Flicks</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 40px;
+  font-family: Poppins;
+}
+
+.box {
+  width: 80%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #ff3b3b;
+  margin: 0 auto;
+}
+
+textarea {
+  width: 100%;
+  height: 130px;
+  border-radius: 10px;
+  padding: 10px;
+  border: none;
+}
+
+button {
+  margin-top: 15px;
+  background: #ff3b3b;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ff5b5b;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🆘 Need Help?</h1>
+
+<div class="box">
+    {% if message %}
+        <p style="color: lightgreen;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <textarea name="issue" placeholder="Explain your problem..." required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<br>
+<a href="{{ url_for('profile') }}" style="color:#ff3b3b;">← Back to Profile</a>
+
+</body>
+</html>

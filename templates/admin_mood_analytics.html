@@ -1,0 +1,179 @@
+{% include 'admin_sidebar.html' %}
+
+<div class="main">
+  <h2>🎭 Mood Analytics</h2>
+
+  <!-- Toggle Buttons -->
+  <div class="toggle-buttons">
+    <button onclick="showBar()">📊 Bar Chart</button>
+    <button onclick="showPie()">🥧 Pie Chart</button>
+  </div>
+
+  <!-- GRID -->
+  <div class="analytics-grid">
+
+    <!-- LEFT: CHART -->
+    <div class="chart-box">
+      <canvas id="moodChart"></canvas>
+    </div>
+
+    <!-- RIGHT: MOOD COUNTS -->
+    <div class="summary-box">
+
+      <div class="mood-card funny">
+        <span>😂 Funny</span>
+        <h2>{{ mood_counts.funny }}</h2>
+      </div>
+
+      <div class="mood-card scary">
+        <span>😱 Scary</span>
+        <h2>{{ mood_counts.scary }}</h2>
+      </div>
+
+      <div class="mood-card family">
+        <span>👨‍👩‍👧 Family</span>
+        <h2>{{ mood_counts.family }}</h2>
+      </div>
+
+      <div class="mood-card romantic">
+        <span>❤️ Romantic</span>
+        <h2>{{ mood_counts.romantic }}</h2>
+      </div>
+
+      <div class="mood-card emotional">
+        <span>😢 Emotional</span>
+        <h2>{{ mood_counts.emotional }}</h2>
+      </div>
+
+      <div class="mood-card energetic">
+        <span>⚡ Energetic</span>
+        <h2>{{ mood_counts.energetic }}</h2>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = ['Funny','Scary','Family','Romantic','Emotional','Energetic'];
+const values = [
+  {{ mood_counts.funny }},
+  {{ mood_counts.scary }},
+  {{ mood_counts.family }},
+  {{ mood_counts.romantic }},
+  {{ mood_counts.emotional }},
+  {{ mood_counts.energetic }}
+];
+
+const colors = ['#facc15','#ef4444','#22c55e','#ec4899','#3b82f6','#f97316'];
+
+let chart;
+
+function renderChart(type) {
+  if (chart) chart.destroy();
+
+  chart = new Chart(document.getElementById('moodChart'), {
+    type: type,
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: true }
+      }
+    }
+  });
+}
+
+function showBar() {
+  renderChart('bar');
+}
+
+function showPie() {
+  renderChart('pie');
+}
+
+/* Default */
+showBar();
+</script>
+
+<style>
+.main {
+  margin-left: 260px;
+  padding: 30px;
+  color: #e5f2ff;
+}
+
+/* Toggle */
+.toggle-buttons {
+  margin-bottom: 20px;
+}
+
+.toggle-buttons button {
+  background: linear-gradient(135deg,#38bdf8,#6366f1);
+  border: none;
+  padding: 10px 18px;
+  margin-right: 10px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toggle-buttons button:hover {
+  opacity: 0.85;
+}
+
+/* Grid */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Chart */
+.chart-box {
+  background: #020617;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(56,189,248,0.4);
+}
+
+/* Summary */
+.summary-box {
+  display: grid;
+  gap: 15px;
+}
+
+.mood-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.mood-card h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* Mood Colors */
+.funny { background: linear-gradient(135deg,#facc15,#f59e0b); }
+.scary { background: linear-gradient(135deg,#ef4444,#b91c1c); }
+.family { background: linear-gradient(135deg,#22c55e,#15803d); }
+.romantic { background: linear-gradient(135deg,#ec4899,#be185d); }
+.emotional { background: linear-gradient(135deg,#3b82f6,#1d4ed8); }
+.energetic { background: linear-gradient(135deg,#f97316,#c2410c); }
+</style>

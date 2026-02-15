@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Watchlist | Indian Flicks Counsel</title>
+
+<!-- Bootstrap + Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== BACKGROUND ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0d0d0d, #050507);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* ===== CONTAINER ===== */
+.container-custom {
+    max-width: 1300px;
+    margin: auto;
+    padding: 50px 30px;
+}
+
+/* ===== HEADER ===== */
+.watch-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #00e0ff;
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px rgba(0,224,255,0.9);
+}
+
+/* ===== GRID ===== */
+.watch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+/* ===== CARD ===== */
+.watch-card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.1),
+        rgba(255,255,255,0.04)
+    );
+    padding: 22px;
+    border-radius: 22px;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0,224,255,0.35);
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+/* Glow */
+.watch-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(0,224,255,.6), transparent);
+    opacity: 0;
+    transition: .4s;
+}
+.watch-card:hover::before {
+    opacity: 1;
+}
+
+.watch-card:hover {
+    transform: translateY(-14px) scale(1.03);
+    box-shadow: 0 30px 55px rgba(0,224,255,0.4);
+    border-color: #00e0ff;
+}
+
+/* ===== POSTER PLACEHOLDER ===== */
+.poster {
+    height: 170px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #00e0ff, #0b0b0f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 22px rgba(0,224,255,.7);
+}
+
+/* ===== TITLE ===== */
+.movie-title {
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+/* ===== DETAILS ===== */
+.movie-details {
+    font-size: 14px;
+    color: #d0d0d0;
+    margin-bottom: 4px;
+}
+
+/* ===== REMOVE BUTTON ===== */
+.remove-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #00e0ff, #00bcdc);
+    color: #000;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: white;
+    color: #00bcdc;
+    transform: scale(1.08);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-msg {
+    margin-top: 120px;
+    text-align: center;
+}
+
+.empty-msg h3 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #00e0ff;
+}
+
+.empty-msg p {
+    color: #ccc;
+    font-size: 16px;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    display: inline-block;
+    margin-top: 45px;
+    color: #00e0ff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.back-btn:hover {
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-custom">
+
+    <!-- HEADER -->
+    <h2 class="watch-header">
+        <i class="fa fa-bookmark"></i> My Watchlist
+    </h2>
+
+    {% if watchlist_items %}
+    <div class="watch-grid">
+
+        {% for m in watchlist_items %}
+        <div class="watch-card">
+
+            <div class="poster">🎬</div>
+
+            <div class="movie-title">{{ m.movie }}</div>
+
+            <div class="movie-details">🎭 Actor: <b>{{ m.name }}</b></div>
+            <div class="movie-details">📅 Year: <b>{{ m.year }}</b></div>
+
+            <form action="{{ url_for('remove_watchlist') }}" method="POST">
+    <input type="hidden" name="movie_name" value="{{ m.movie }}">
+    <button class="remove-btn">
+        <i class="fa fa-trash"></i> Remove
+    </button>
+</form>
+
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="empty-msg">
+        <h3>📭 Your Watchlist is Empty</h3>
+        <p>Add movies and they will appear here</p>
+    </div>
+    {% endif %}
+
+    <a class="back-btn" href="{{ url_for('homepage') }}">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

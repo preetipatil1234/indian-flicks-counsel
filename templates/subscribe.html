@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Plans | Indian Flicks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+    .container {
+      margin-top: 80px;
+    }
+    .plan-card {
+      background: #1b1b1b;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .plan-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffcc00;
+    }
+    .btn-subscribe {
+      background-color: #ffcc00;
+      color: #000;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 10px 30px;
+      transition: all 0.3s;
+    }
+    .btn-subscribe:hover {
+      background-color: #ffc107;
+      transform: scale(1.05);
+    }
+    h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container text-center">
+    <h2>Choose Your Plan</h2>
+
+    <div class="row justify-content-center">
+      <!-- Free Plan -->
+      <div class="col-md-3 m-3">
+        <div class="plan-card p-4">
+          <h4>Free Plan</h4>
+          <p class="price">₹0 / month</p>
+          <ul class="list-unstyled mt-3">
+            <li>✔ Limited Movies</li>
+            <li>✔ Standard Quality</li>
+            <li>✖ No Download</li>
+          </ul>
+          <button class="btn btn-subscribe mt-3">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- Basic Plan -->
+      <div class="col-md-3 m-3">
+        <div class="plan-card p-4">
+          <h4>Basic Plan</h4>
+          <p class="price">₹199 / month</p>
+          <ul class="list-unstyled mt-3">
+            <li>✔ HD Movies</li>
+            <li>✔ Ad-Free</li>
+            <li>✖ No 4K</li>
+          </ul>
+          <button class="btn btn-subscribe mt-3">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="col-md-3 m-3">
+        <div class="plan-card p-4">
+          <h4>Premium Plan</h4>
+          <p class="price">₹499 / month</p>
+          <ul class="list-unstyled mt-3">
+            <li>✔ 4K Ultra HD</li>
+            <li>✔ Multi-Device</li>
+            <li>✔ Offline Download</li>
+          </ul>
+          <button class="btn btn-subscribe mt-3">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

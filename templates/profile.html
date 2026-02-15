@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ fullname }} | Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+  background:#0b0b0f;
+  color:#ffffff;
+  font-family:'Poppins',sans-serif;
+}
+
+/* PAGE WRAP */
+.wrapper{
+  max-width:900px;
+  margin:40px auto;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+.header h2{
+  margin:0;
+  font-weight:700;
+}
+.header a{
+  text-decoration:none;
+  color:#ff3b3b;
+  font-weight:600;
+}
+
+/* PROFILE CARD */
+.profile-card{
+  background:#121212;
+  border-radius:16px;
+  padding:22px;
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:22px;
+  box-shadow:0 0 25px rgba(255,59,59,.25);
+}
+
+/* PROFILE IMAGE */
+.profile-pic{
+  width:120px;
+  height:120px;
+  border-radius:14px;
+  object-fit:cover;
+  border:3px solid #ff3b3b;
+  cursor:pointer;
+}
+
+/* INFO */
+.info h3{
+  margin:0;
+  font-weight:800;
+}
+.info p{
+  margin:4px 0;
+  font-size:.9rem;
+  opacity:.9;
+}
+
+/* PREMIUM */
+.badge-premium{
+  display:inline-block;
+  margin-top:6px;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:.75rem;
+  font-weight:800;
+  background:linear-gradient(135deg,gold,#ff3b3b);
+  color:#000;
+  box-shadow:0 0 15px gold;
+}
+
+/* DETAILS GRID */
+.details{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.detail-box{
+  background:#1a1a1a;
+  border-radius:12px;
+  padding:12px;
+  font-size:.85rem;
+}
+.detail-box span{
+  display:block;
+  font-size:.7rem;
+  opacity:.6;
+}
+
+/* ACTIONS */
+.actions{
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.actions a{
+  background:#121212;
+  padding:12px;
+  border-radius:14px;
+  text-decoration:none;
+  color:white;
+  font-size:.85rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  transition:.25s;
+}
+.actions a i{
+  color:#ff3b3b;
+}
+.actions a:hover{
+  background:#ff3b3b;
+  color:black;
+}
+.actions a:hover i{
+  color:black;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  margin-top:35px;
+  font-size:.8rem;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Account Profile</h2>
+    <a href="{{ url_for('homepage') }}">← Back to Home</a>
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+
+    <!-- IMAGE -->
+    <form method="POST" enctype="multipart/form-data">
+  <label for="fileInput">
+    <img
+      src="{{ url_for('static', filename='profile_pics/' + profile_pic) if profile_pic else url_for('static', filename='profile_pics/default.jpg') }}"
+      class="profile-pic"
+      title="Change profile picture">
+  </label>
+
+  <input type="file"
+         id="fileInput"
+         name="profile_pic"
+         accept="image/*"
+         hidden
+         onchange="this.form.submit()">
+</form>
+
+
+    <!-- INFO -->
+    <div class="info">
+      <h3>{{ fullname }}</h3>
+      <p>{{ gmail }}</p>
+      <p>User ID: {{ user }}</p>
+
+      {% if subscription == 'Premium' %}
+        <span class="badge-premium">PREMIUM MEMBER</span>
+      {% endif %}
+
+      <!-- DETAILS -->
+      <div class="details">
+        <div class="detail-box">
+          <strong>City</strong><br>
+  {{ city if city else 'Not provided' }}
+</div>
+
+<div>
+  <strong>Age</strong><br>
+  {{ age }} years
+</div>
+
+<div>
+  <strong>Joined</strong><br>
+  {{ joined.strftime('%d-%m-%Y') if joined else '-' }}
+</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="actions">
+    <a href="{{ url_for('edit_profile') }}"><i class="bi bi-pencil-square"></i>Edit Profile</a>
+    <a href="{{ url_for('watchlist') }}"><i class="bi bi-list-check"></i>Watchlist</a>
+    <a href="{{ url_for('favorites') }}"><i class="bi bi-heart"></i>Favorites</a>
+    <a href="{{ url_for('settings') }}"><i class="bi bi-gear"></i>Settings</a>
+  </div>
+
+</div>
+
+<footer>© 2025 Indian Flicks Counsel — OTT Platform</footer>
+
+</body>
+</html>

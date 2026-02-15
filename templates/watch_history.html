@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Watch History</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: radial-gradient(circle at top left, #0f172a, #1e293b);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.history-container {
+  max-width: 900px;
+  margin: 60px auto;
+}
+
+.history-card {
+  background: rgba(255,255,255,0.08);
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.history-card:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.02);
+}
+
+.clear-btn {
+  float: right;
+}
+ .back-btn {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: #38bdf8;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(56,189,248,0.4);
+  transition: 0.3s ease;
+  box-shadow: 0 0 12px rgba(56,189,248,0.3);
+}
+
+.back-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 0 25px #38bdf8;
+  transform: scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+<a href="{{ url_for('homepage') }}" class="back-btn">
+  ← Back
+</a>
+<div class="history-container">
+
+  <h2 class="mb-4">
+    🎥 Your Watch History
+
+    {% if history %}
+    <form method="POST" action="{{ url_for('clear_watch_history') }}" class="d-inline">
+      <button class="btn btn-outline-danger btn-sm clear-btn">
+        Clear History
+      </button>
+    </form>
+    {% endif %}
+  </h2>
+
+  {% if history %}
+    {% for item in history %}
+      <div class="history-card">
+        🎬 <strong>{{ item.movie }}</strong><br>
+        <small class="text-muted">
+          Watched on: {{ item.timestamp }}
+        </small>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="text-center mt-5">
+      <h4>No watch history yet.</h4>
+      <p class="text-muted">Start watching movies to see them here 🎬</p>
+    </div>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

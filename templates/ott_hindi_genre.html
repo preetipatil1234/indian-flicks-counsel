@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ genre }} Hindi Series</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0f171e;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px 50px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .back {
+            color: #4fc3f7;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .series-card {
+    height: 100px;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.02)
+    );
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    transition: 0.25s;
+}
+
+.series-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.series-year {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #b0bec5;
+}
+
+    </style>
+</head>
+
+<body>
+
+<h1>{{ genre }} Hindi Series</h1>
+<a href="/ott/hindi" class="back">← Back to Hindi Home</a>
+
+{% if series and series|length > 0 %}
+    <div class="series-grid">
+        {% for s in series %}
+            <div class="series-card">
+    <div class="series-title">{{ s.title }}</div>
+    <div class="series-year">Released: {{ s.release_year }}</div>
+</div>
+
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty">No {{ genre }} series available.</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Movie</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#020617;
+  font-family:Poppins,sans-serif;
+}
+.box{
+  width:380px;
+  background:#020617;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 0 25px rgba(56,189,248,.4);
+}
+.box h2{
+  text-align:center;
+  color:#38bdf8;
+}
+.box input, .box select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+.box button{
+  width:100%;
+  padding:12px;
+  background:#38bdf8;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Add Movie</h2>
+  <form method="POST">
+    <input name="movie" placeholder="Movie Name" required>
+    <input name="name" placeholder="Actor Name" required>
+    <input name="language" placeholder="Language" required>
+    <input name="role_type" placeholder="Role Type" required>
+    <input name="year" placeholder="Year" required>
+
+    <select name="mood" required>
+      <option value="">Select Mood</option>
+      <option value="emotional">Emotional</option>
+      <option value="funny">Funny</option>
+      <option value="energetic">Energetic</option>
+      <option value="romantic">Romantic</option>
+      <option value="scary">Scary</option>
+    </select>
+
+    <button>Add Movie</button>
+  </form>
+</div>
+
+</body>
+</html>

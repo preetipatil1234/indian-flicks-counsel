@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Recharge | Indian Flicks</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 40px;
+  font-family: Poppins;
+}
+
+.box {
+  width: 80%;
+  max-width: 450px;
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #ff3b3b;
+  margin: 0 auto;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 12px;
+}
+
+button {
+  background: #ff3b3b;
+  padding: 10px 25px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ff5858;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💳 Recharge Wallet</h1>
+
+<div class="box">
+    {% if message %}
+        <p style="color:lightgreen">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input type="number" name="amount" placeholder="Enter amount (₹)" required>
+        <button type="submit">Recharge</button>
+    </form>
+</div>
+
+<br>
+<a href="{{ url_for('profile') }}" style="color:#ff3b3b;">← Back to Profile</a>
+
+</body>
+</html>

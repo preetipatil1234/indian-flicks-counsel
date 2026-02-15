@@ -1,0 +1,8 @@
+language,role_type,name,movie,year,hero_image,movie_image,mood
+Hindi,hero,Salman Khan,Bajrangi Bhaijaan,2015,images/salman.jpg,images/bajrangi.jpg,emotional
+Hindi,hero,Salman Khan,Kick,2014,images/salman.jpg,images/kick.jpg,energetic
+Hindi,hero,Akshay Kumar,Hera Pheri,2000,images/akshay.jpg,images/herapheri.jpg,funny
+Hindi,hero,Akshay Kumar,OMG 2,2023,images/akshay.jpg,images/omg2.jpg,emotional
+Hindi,heroine,Deepika Padukone,Chennai Express,2013,images/deepika.jpg,images/chennaiexpress.jpg,funny
+Hindi,heroine,Alia Bhatt,Brahmastra,2022,images/alia.jpg,images/brahmastra.jpg,energetic
+Tamil,hero,Ajith Kumar,Veeram,2014,images/ajith.jpg,images/veeram.jpg,action

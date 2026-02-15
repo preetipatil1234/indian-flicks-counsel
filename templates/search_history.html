@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search History</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: 'Poppins';
+            padding: 20px;
+        }
+        .history-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff3b3b;
+        }
+        h2 { color: #ff3b3b; }
+
+         .back-btn {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: #38bdf8;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(56,189,248,0.4);
+  transition: 0.3s ease;
+  box-shadow: 0 0 12px rgba(56,189,248,0.3);
+}
+
+.back-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 0 25px #38bdf8;
+  transform: scale(1.08);
+}
+
+    </style>
+</head>
+<body>
+<a href="{{ url_for('homepage') }}" class="back-btn">
+  ← Back
+</a>
+<h2>🔍 Your Search History</h2>
+
+{% if history %}
+    {% for item in history %}
+        <div class="history-box">
+            <strong>{{ item.query }}</strong><br>
+            <small>{{ item.timestamp }}</small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have no search history yet.</p>
+{% endif %}
+<form action="{{ url_for('clear_search_history') }}" method="post">
+  <button style="background:red;color:white;padding:10px;border:none;border-radius:8px;">Clear History</button>
+</form>
+
+</body>
+</html>
